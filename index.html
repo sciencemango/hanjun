@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>괴물에게서 도망쳐!</title>
+
+<style>
+
+body{
+
+    margin:0;
+
+    background:#000;
+
+    overflow:hidden;
+
+}
+
+canvas{
+
+    display:block;
+
+    margin:auto;
+
+    background:#111;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="game" width="900" height="600"></canvas>
+
+<script>
+
+const canvas=document.getElementById("game");
+
+const ctx=canvas.getContext("2d");
+
+const player={
+
+    x:100,
+
+    y:100,
+
+    size:20,
+
+    speed:5
+
+};
+
+const monster={
+
+    x:750,
+
+    y:450,
+
+    size:30,
+
+    speed:2.2
+
+};
+
+const keys={};
+
+document.addEventListener("keydown",e=>keys[e.key]=true);
+
+document.addEventListener("keyup",e=>keys[e.key]=false);
+
+let start=Date.now();
+
+function update(){
+
+    if(keys["ArrowUp"]||keys["w"])player.y-=player.speed;
+
+    if(keys["ArrowDown"]||keys["s"])player.y+=player.speed;
+
+    if(keys["ArrowLeft"]||keys["a"])player.x-=player.speed;
+
+    if(keys["ArrowRight"]||keys["d"])player.x+=player.speed;
+
+    player.x=Math.max(0,Math.min(canvas.width-player.size,player.x));
+
+    player.y=Math.max(0,Math.min(canvas.height-player.size,player.y));
+
+    let dx=player.x-monster.x;
+
+    let dy=player.y-monster.y;
+
+    let dist=Math.sqrt(dx*dx+dy*dy);
+
+    monster.x+=dx/dist*monster.speed;
+
+    monster.y+=dy/dist*monster.speed;
+
+    if(dist<25){
+
+        alert("👹 괴물에게 잡혔습니다!");
+
+        location.reload();
+
+    }
+
+}
+
+function draw(){
+
+    ctx.fillStyle="#050505";
+
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    // 아이
+
+    ctx.fillStyle="#00aaff";
+
+    ctx.beginPath();
+
+    ctx.arc(player.x,player.y,player.size,0,Math.PI*2);
+
+    ctx.fill();
+
+    // 괴물
+
+    ctx.fillStyle="red";
+
+    ctx.beginPath();
+
+    ctx.arc(monster.x,monster.y,monster.size,0,Math.PI*2);
+
+    ctx.fill();
+
+    // 시간
+
+    ctx.fillStyle="white";
+
+    ctx.font="25px Arial";
+
+    ctx.fillText("생
